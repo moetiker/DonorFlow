@@ -15,10 +15,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+### Fixed
+
+## 0.6.25 - 2026-12-01
+
+### Changed
+
 - Updated next-intl to 4.16.2, chart.js to 4.6.2, bootstrap to 5.3.9 and papaparse to 5.7.1.
 - DonorFlow now runs on Node.js 26 LTS instead of Node.js 24. The deploy installs Node.js 26 on the server through mise.
-
-### Fixed
 
 ## 0.6.24 - 2026-11-26
 
