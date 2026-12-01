@@ -5,7 +5,7 @@
 # rewrites the version in package.json; copying the manifests unchanged would
 # invalidate the dependency layer below each time and force a full install.
 # The real package.json still arrives with `COPY . .` before the build.
-FROM node:24-slim AS manifests
+FROM node:26-slim AS manifests
 WORKDIR /manifests
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN node -e "const fs = require('fs'); \
@@ -13,7 +13,7 @@ RUN node -e "const fs = require('fs'); \
   j.version = '0.0.0'; \
   fs.writeFileSync('package.json', JSON.stringify(j, null, 2) + '\\n');"
 
-FROM node:24-slim
+FROM node:26-slim
 
 # Install build essentials for native modules (better-sqlite3)
 RUN apt-get update && apt-get install -y \
