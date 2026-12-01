@@ -13,7 +13,7 @@ type EmailLocale = 'de' | 'en' | 'fr' | 'it'
  */
 export type EmailVariant = 'letter' | 'reminder'
 
-// Guggemusig Müüs brand orange (email header)
+// Brand orange (email header)
 const BRAND_ORANGE = '#EA7600'
 
 export type StatusEmailData = {
