@@ -17,6 +17,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- The build container installs corepack from npm, because Node.js 26 no longer includes it. Without it the deploy build stopped at `corepack enable`.
+
 ## 0.6.25 - 2026-12-01
 
 ### Changed
