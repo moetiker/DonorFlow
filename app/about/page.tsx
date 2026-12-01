@@ -1,8 +1,22 @@
 'use client'
 
+import { Fragment } from 'react'
 import { Container } from 'react-bootstrap'
 import { Navbar } from '@/components/Navbar'
 import packageJson from '@/package.json'
+
+const stack = [
+  { label: 'Runtime', name: 'Node.js', url: 'https://nodejs.org/' },
+  { label: 'Framework', name: 'Next.js', note: 'App Router', url: 'https://nextjs.org/' },
+  { label: 'Language', name: 'TypeScript', note: 'strict', url: 'https://www.typescriptlang.org/' },
+  { label: 'UI', name: 'React', url: 'https://react.dev/' },
+  { label: 'Components', name: 'React-Bootstrap', url: 'https://react-bootstrap.github.io/' },
+  { label: 'Data', name: 'Prisma', note: 'SQLite', url: 'https://www.prisma.io/' },
+  { label: 'Auth', name: 'NextAuth.js', url: 'https://next-auth.js.org/' },
+  { label: 'Validation', name: 'Zod', url: 'https://zod.dev/' },
+  { label: 'i18n', name: 'next-intl', url: 'https://next-intl.dev/' },
+  { label: 'Charts', name: 'Chart.js', url: 'https://www.chartjs.org/' },
+]
 
 const features = [
   { icon: 'bi-people', title: 'Members & groups', desc: 'organise and auto-group' },
@@ -78,16 +92,17 @@ export default function AboutPage() {
             <section className="about-sec">
               <h2 className="about-h">Built with</h2>
               <dl className="about-def">
-                <dt>Framework</dt>
-                <dd>Next.js 16 <span>· App Router</span></dd>
-                <dt>Language</dt>
-                <dd>TypeScript <span>· strict</span></dd>
-                <dt>Data</dt>
-                <dd>Prisma <span>· SQLite</span></dd>
-                <dt>Auth</dt>
-                <dd>NextAuth.js</dd>
-                <dt>UI</dt>
-                <dd>React-Bootstrap</dd>
+                {stack.map((s) => (
+                  <Fragment key={s.label}>
+                    <dt>{s.label}</dt>
+                    <dd>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        {s.name}
+                      </a>
+                      {s.note && <span> · {s.note}</span>}
+                    </dd>
+                  </Fragment>
+                ))}
               </dl>
             </section>
 

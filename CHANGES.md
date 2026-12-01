@@ -15,6 +15,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- The "Built with" list on the About page now also names Node.js, React, Zod, next-intl and Chart.js, and each entry links to the tool's website.
+
 ### Fixed
 
 ## 0.6.26 - 2026-12-01
