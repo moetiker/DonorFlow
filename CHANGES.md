@@ -15,6 +15,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- Updated next-intl to 4.16.2, chart.js to 4.6.2, bootstrap to 5.3.9 and papaparse to 5.7.1.
+
 ### Fixed
 
 ## 0.6.24 - 2026-11-26
