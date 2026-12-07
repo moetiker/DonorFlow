@@ -42,7 +42,7 @@
     "seed": "tsx prisma/seed-demo.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.10",
     "@prisma/adapter-better-sqlite3": "~7.10.1",
     "@prisma/client": "~7.10.1",
     "bcryptjs": "^3.0.3",
