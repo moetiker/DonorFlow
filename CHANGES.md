@@ -17,6 +17,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+## 1.0.1 - 2026-12-07
+
+### Fixed
+
 - Dependency update: `cross-spawn` 7.1.2, `dompurify` 3.5.1 and `minimatch`
   11.0.10 (via `typescript-eslint` 8.74.0) close all advisories reported by
   `pnpm audit`.
