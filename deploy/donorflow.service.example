@@ -20,6 +20,9 @@ WorkingDirectory=%h/donorflow/current
 # Standalone Next.js server (see output: 'standalone'); reads PORT and HOSTNAME
 ExecStart=%h/.local/share/mise/shims/node server.js
 Restart=always
+# systemctl stop/restart sends SIGTERM and node then exits with 143. Count that
+# as a clean stop; without it every deploy logs "Failed with result 'exit-code'".
+SuccessExitStatus=143
 RestartSec=10
 Environment=NODE_ENV=production
 Environment=PORT=7526
