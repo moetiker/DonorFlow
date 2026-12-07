@@ -17,6 +17,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+## 1.0.2 - 2026-12-07
+
+### Fixed
+
 - Restarting the `donorflow` service no longer logs "Failed with result
   'exit-code'" for the stopped instance; the unit treats exit status 143
   (SIGTERM) as a clean stop.
