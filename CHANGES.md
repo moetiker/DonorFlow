@@ -15,6 +15,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- Updated the indirect dependencies `mysql2` to 3.27.0 and `semver` to 6.3.2 and
+  7.8.6, which fixes the advisories GHSA-f763-mv98-7rv9 and GHSA-rfgr-cjwv-66j6.
+- Updated nodemailer to 10.6.4, chart.js to 4.6.3, @hookform/resolvers to 7.0.12
+  and write-excel-file to 4.1.21.
+
 ### Fixed
 
 ## 1.0.2 - 2026-12-07
