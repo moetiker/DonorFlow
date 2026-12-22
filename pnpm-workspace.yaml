@@ -5,6 +5,10 @@ overrides:
   # high (ReDoS, fixed after 3.22.0). Prisma generate, db push, tsc and the
   # tests run with 3.22.4.
   "@prisma/config>effect": 3.22.4
+  # prisma 7.10.1 pins mysql2 to exactly 3.24.4, which pnpm audit flags high
+  # (GHSA-f763-mv98-7rv9, SQL injection, fixed in 3.24.7). DonorFlow uses
+  # SQLite only and never loads the driver.
+  "prisma>mysql2": 3.27.0
 
 peerDependencyRules:
   allowedVersions:
