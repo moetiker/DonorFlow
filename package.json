@@ -57,7 +57,7 @@
     "next": "^16.4.6",
     "next-auth": "^4.24.13",
     "next-intl": "^4.16.2",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.4",
     "papaparse": "^5.7.1",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
