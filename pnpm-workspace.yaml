@@ -13,8 +13,8 @@ overrides:
 peerDependencyRules:
   allowedVersions:
     # next-auth 4 declares nodemailer ^7 as an optional peer; the app sends
-    # mail with nodemailer 10 directly and next-auth's email provider is unused.
-    next-auth>nodemailer: "10"
+    # mail with nodemailer 11 directly and next-auth's email provider is unused.
+    next-auth>nodemailer: "11"
 
 # Install scripts pnpm may run. better-sqlite3 compiles its native module,
 # Prisma fetches its engines, esbuild installs the binary tsx uses. The rest

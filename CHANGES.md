@@ -22,8 +22,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Updated the indirect dependency `minimatch` to 11.0.30, which fixes the
   advisory GHSA-p9q2-3w37-w9wr.
-- Updated next-intl to 4.17.4, react-hook-form to 7.94.0 and @hookform/resolvers
-  to 7.0.24.
+- Updated Next.js to 16.5.3, nodemailer to 11.4.1 and react-chartjs-2 to 6.0.2.
+- Updated next-intl to 4.17.5, react-hook-form to 7.94.0, @hookform/resolvers to
+  7.1.0, chart.js to 4.6.4, papaparse to 5.7.2 and write-excel-file to 4.1.24.
 
 ### Fixed
 
