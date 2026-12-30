@@ -67,9 +67,10 @@ export async function resolveOidcUser(db: Db, { issuer, subject, username }: Oid
   const candidate = await db.user.findUnique({ where: { username }, select: accountFields })
   if (!candidate) return null
 
-  // The condition on oidcSubject keeps a parallel login from being overwritten
+  // The conditions keep a parallel login from being overwritten and a user who
+  // was renamed since the lookup from being connected
   const { count } = await db.user.updateMany({
-    where: { id: candidate.id, oidcSubject: null },
+    where: { id: candidate.id, username, oidcSubject: null },
     data: { oidcIssuer: issuer, oidcSubject: subject }
   })
   return count === 1 ? candidate : findConnected()

@@ -93,12 +93,19 @@ test('a user with a password can be deleted while another one has a password', a
 
 test('a session ends with its user', async () => {
   const { id } = await prisma.user.create({ data: { username: 'demo' } })
-  const session = { user: { id }, expires: 'later' }
+  const session = { user: { id, email: 'demo' }, expires: 'later' }
   assert.equal(await sessionIfUserExists(prisma, session), session)
   await prisma.user.delete({ where: { id } })
   assert.equal(await sessionIfUserExists(prisma, session), null)
   assert.equal(await sessionIfUserExists(prisma, { user: {} }), null)
   assert.equal(await sessionIfUserExists(prisma, null), null)
+})
+
+test('a session ends when the username changes, the entry may belong to somebody else now', async () => {
+  const { id } = await prisma.user.create({ data: { username: 'demo' } })
+  const session = { user: { id, email: 'demo' } }
+  await updateUserAccount(prisma, id, { username: 'other' })
+  assert.equal(await sessionIfUserExists(prisma, session), null)
 })
 
 test('the API shows how a user logs in, but no hash and no provider id', async () => {

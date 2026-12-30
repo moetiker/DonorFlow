@@ -64,15 +64,17 @@ export async function deletionBlocker(db: Db, id: string, currentUserId: string 
 }
 
 /**
- * Sessions live in a signed cookie, so deleting a user does not end them.
- * Returns null for the session of somebody who is no longer listed.
+ * Sessions live in a signed cookie, so deleting or renaming a user does not end
+ * them. Returns null for the session of somebody who is no longer listed. The
+ * session keeps the username as `email`; a different one now may mean that the
+ * entry was given to another person.
  */
-export async function sessionIfUserExists<S extends { user?: { id?: string } }>(
+export async function sessionIfUserExists<S extends { user?: { id?: string; email?: string | null } }>(
   db: Db,
   session: S | null
 ): Promise<S | null> {
   const id = session?.user?.id
   if (!id) return null
-  const user = await db.user.findUnique({ where: { id }, select: { id: true } })
-  return user ? session : null
+  const user = await db.user.findUnique({ where: { id }, select: { username: true } })
+  return user && user.username === session.user?.email ? session : null
 }

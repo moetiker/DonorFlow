@@ -22,8 +22,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
-- Deleting a user ends their access at once. Before, an open session stayed
-  valid for up to 30 days.
+- Deleting a user or changing a username ends the open sessions of this user.
+  Before, they stayed valid for up to 30 days after the last use.
 
 ## 1.0.3 - 2026-12-22
 

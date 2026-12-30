@@ -84,6 +84,10 @@ Register DonorFlow at the provider with the callback address `<NEXTAUTH_URL>/api
 
 Only people listed under "Users" get in; a provider account alone gives no access. At the first login the `preferred_username` of the provider must equal the DonorFlow username exactly. From then on the user is found by the provider's permanent id. Members must not be able to change their own username at the provider.
 
+Before you enable it, check that every username under "Users" belongs to the same person at the provider, and rename or delete the others: whoever has that username at the provider gets the user.
+
+To end somebody's access, delete them under "Users"; blocking them at the provider does not end an open session. Changing a username ends the sessions of this user and removes the connection. If the provider gives somebody a new id, or `OIDC_ISSUER` changes, change the username and change it back.
+
 Users who only log in through the provider need no password. The last user with a password cannot be deleted, so there is a way in while the provider is down.
 
 ## Database Model

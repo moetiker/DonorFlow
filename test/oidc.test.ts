@@ -103,3 +103,24 @@ test('two first logins at the same time both succeed', async () => {
   const found = await Promise.all([resolveOidcUser(prisma, identity), resolveOidcUser(prisma, identity)])
   assert.deepEqual(found.map(f => f?.id), [user.id, user.id])
 })
+
+test('a user renamed during the login is not connected', async () => {
+  const { id } = await addUser({ username: 'demo' })
+  // Renames the user right after the lookup by username
+  const renaming = new Proxy(prisma, {
+    get(target, key) {
+      if (key !== 'user') return Reflect.get(target, key)
+      return new Proxy(target.user, {
+        get(users, method) {
+          if (method !== 'updateMany') return Reflect.get(users, method)
+          return async (args: Parameters<typeof users.updateMany>[0]) => {
+            await users.update({ where: { id }, data: { username: 'other' } })
+            return users.updateMany(args)
+          }
+        }
+      })
+    }
+  })
+  assert.equal(await resolveOidcUser(renaming, { issuer, subject: 's1', username: 'demo' }), null)
+  assert.equal((await prisma.user.findUniqueOrThrow({ where: { id } })).oidcSubject, null)
+})

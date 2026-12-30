@@ -4,7 +4,7 @@ import { Container, Card, Table, Button } from 'react-bootstrap'
 import { Navbar } from '@/components/Navbar'
 import { UserModal } from '@/components/UserModal'
 import { useState, useEffect, useCallback } from 'react'
-import { getProviders } from 'next-auth/react'
+import { getProviders, signOut } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useLocalizedFormatters } from '@/lib/i18n/formatters'
 
@@ -34,6 +34,11 @@ export default function UsersPage() {
   const loadUsers = useCallback(async () => {
     try {
       const response = await fetch('/api/users')
+      if (response.status === 401) {
+        // Whoever changes their own username has to log in again
+        await signOut({ callbackUrl: '/login' })
+        return
+      }
       const data = await response.json()
       setUsers(data)
     } catch (error) {

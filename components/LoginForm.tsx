@@ -1,7 +1,7 @@
 'use client'
 
 import { signIn } from 'next-auth/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Container, Card, Form, Button, Alert } from 'react-bootstrap'
 import { useOrganization } from '@/lib/useOrganization'
@@ -26,6 +26,27 @@ export function LoginForm({ oidcName, errorCode }: Props) {
     errorCode === null ? '' : errorCode === 'AccessDenied' ? t('noAccess') : t('oidcError')
   )
   const [loading, setLoading] = useState(false)
+
+  // The browser's back button can bring this page back as it was left, with the
+  // form still disabled from starting the provider login.
+  useEffect(() => {
+    const enableForm = (event: PageTransitionEvent) => {
+      if (event.persisted) setLoading(false)
+    }
+    window.addEventListener('pageshow', enableForm)
+    return () => window.removeEventListener('pageshow', enableForm)
+  }, [])
+
+  const handleOidcLogin = async () => {
+    setError('')
+    setLoading(true)
+    try {
+      await signIn('oidc', { callbackUrl: '/' })
+    } catch {
+      setError(t('oidcError'))
+      setLoading(false)
+    }
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -96,10 +117,7 @@ export function LoginForm({ oidcName, errorCode }: Props) {
                 className="w-100"
                 disabled={loading}
                 style={{ padding: '12px', fontSize: '1.05rem' }}
-                onClick={() => {
-                  setLoading(true)
-                  void signIn('oidc', { callbackUrl: '/' })
-                }}
+                onClick={handleOidcLogin}
               >
                 {t('oidcButton', { name: oidcName })}
               </Button>

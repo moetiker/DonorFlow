@@ -73,15 +73,22 @@ export const authOptions: NextAuthOptions = {
       if (account?.provider !== 'oidc') return true
       if (!oidcConfig) return false
 
-      const user = await resolveOidcUser(prisma, {
-        issuer: oidcConfig.issuer,
-        subject: account.providerAccountId,
-        username: (profile as OidcProfile | undefined)?.preferred_username
-      })
-      if (!user) {
-        console.warn('OpenID Connect login refused: no matching user in DonorFlow')
+      const username = (profile as Partial<Record<string, unknown>> | undefined)?.preferred_username
+      try {
+        const user = await resolveOidcUser(prisma, {
+          issuer: oidcConfig.issuer,
+          subject: account.providerAccountId,
+          username: typeof username === 'string' ? username : undefined
+        })
+        if (!user) {
+          console.warn('OpenID Connect login refused: no matching user in DonorFlow')
+        }
+        return user !== null
+      } catch (error) {
+        // NextAuth would not log this and would show the message in the address
+        console.error('OpenID Connect login failed:', error)
+        return '/login?error=Callback'
       }
-      return user !== null
     },
     async jwt({ token, user, account }) {
       if (account?.provider === 'oidc') {

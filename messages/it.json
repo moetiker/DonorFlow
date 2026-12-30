@@ -322,7 +322,7 @@
     "cannotDeleteSelf": "Non puoi eliminare te stesso",
     "oidcConnected": "Collegato",
     "oidcNotConnected": "Non ancora collegato",
-    "passwordOptional": "Senza password è possibile accedere solo con {name}. Il nome utente deve essere identico.",
+    "passwordOptional": "Senza password è possibile accedere solo con {name}. Il nome utente deve essere lo stesso anche lì.",
     "renameDisconnects": "Un nuovo nome utente rimuove il collegamento con {name}. Il prossimo accesso collega l'account con lo stesso nome.",
     "cannotDeleteLastPasswordUser": "Impossibile eliminare l'ultimo utente con password"
   },
