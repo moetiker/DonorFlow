@@ -42,7 +42,7 @@
     "seed": "tsx prisma/seed-demo.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.12",
+    "@hookform/resolvers": "^7.0.24",
     "@prisma/adapter-better-sqlite3": "~7.10.1",
     "@prisma/client": "~7.10.1",
     "bcryptjs": "^3.0.3",
@@ -56,7 +56,7 @@
     "jspdf-autotable": "^5.0.9",
     "next": "^16.4.6",
     "next-auth": "^4.24.13",
-    "next-intl": "^4.16.2",
+    "next-intl": "^4.17.4",
     "nodemailer": "^10.6.4",
     "papaparse": "^5.7.1",
     "react": "^19.3.1",
@@ -64,7 +64,7 @@
     "react-bootstrap-typeahead": "^6.4.2",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.94.0",
     "write-excel-file": "^4.1.21",
     "zod": "^4.6.7"
   },
@@ -72,7 +72,7 @@
     "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^26.6.11",
     "@types/papaparse": "^5.5.2",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
