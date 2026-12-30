@@ -1,23 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { withApiRoute } from '@/lib/api-helpers'
+import { getOidcConfig } from '@/lib/oidc'
+import { toPublicUser } from '@/lib/user-accounts'
 import bcrypt from 'bcryptjs'
 import { createUserSchema, validateRequestI18n, getLocaleFromRequest, getMessages } from '@/lib/validation'
 
 export const GET = withApiRoute(async () => {
   const users = await prisma.user.findMany({
-    select: {
-      id: true,
-      username: true,
-      name: true,
-      createdAt: true,
-      updatedAt: true
-      // passwordHash excluded for security
-    },
     orderBy: { username: 'asc' }
   })
 
-  return NextResponse.json(users)
+  return NextResponse.json(users.map(toPublicUser))
 })
 
 export const POST = withApiRoute(async (request: NextRequest) => {
@@ -47,24 +41,22 @@ export const POST = withApiRoute(async (request: NextRequest) => {
     )
   }
 
-  // Hash password
-  const passwordHash = await bcrypt.hash(password, 10)
+  // Without a password the user can only log in through the provider
+  if (!password && !getOidcConfig()) {
+    const messages = await getMessages(locale)
+    return NextResponse.json(
+      { error: messages.validation?.required || 'Required' },
+      { status: 400 }
+    )
+  }
 
-  // Create user
   const user = await prisma.user.create({
     data: {
       username,
-      passwordHash,
+      passwordHash: password ? await bcrypt.hash(password, 10) : null,
       name: name || null
-    },
-    select: {
-      id: true,
-      username: true,
-      name: true,
-      createdAt: true,
-      updatedAt: true
     }
   })
 
-  return NextResponse.json(user)
+  return NextResponse.json(toPublicUser(user))
 })
