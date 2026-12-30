@@ -13,6 +13,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### New
 
+### Changed
+
+### Fixed
+
+## 1.1.0 - 2026-12-30
+
+### New
+
 - Login through an OpenID Connect provider such as Authelia, beside the password
   login. Only people listed under "Users" get in. See the README for the
   settings.
