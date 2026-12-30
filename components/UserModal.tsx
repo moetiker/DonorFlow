@@ -11,16 +11,20 @@ type User = {
   name: string | null
   createdAt: Date
   updatedAt: Date
+  hasPassword: boolean
+  oidcConnected: boolean
 }
 
 type Props = {
   show: boolean
   user: User | null
+  /** Label of the OpenID Connect login, null when it is not configured */
+  oidcName: string | null
   onHide: () => void
   onSave: () => void
 }
 
-export function UserModal({ show, user, onHide, onSave }: Props) {
+export function UserModal({ show, user, oidcName, onHide, onSave }: Props) {
   const t = useTranslations('users')
   const tCommon = useTranslations('common')
   const tErrors = useTranslations('errors')
@@ -48,6 +52,8 @@ export function UserModal({ show, user, onHide, onSave }: Props) {
     }
   }
 
+  const passwordRequired = !user && !oidcName
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
@@ -57,7 +63,7 @@ export function UserModal({ show, user, onHide, onSave }: Props) {
       return
     }
 
-    if (!user && !password) {
+    if (passwordRequired && !password) {
       setError(tValidation('required'))
       return
     }
@@ -163,11 +169,16 @@ export function UserModal({ show, user, onHide, onSave }: Props) {
               required
               autoFocus
             />
+            {oidcName && user?.oidcConnected && username.trim() !== user.username && (
+              <Form.Text className="text-warning-emphasis">
+                {t('renameDisconnects', { name: oidcName })}
+              </Form.Text>
+            )}
           </Form.Group>
 
           <Form.Group className="mb-3">
             <Form.Label>
-              {t('password')} {user ? '' : '*'}
+              {t('password')} {passwordRequired ? '*' : ''}
             </Form.Label>
             <div className="input-group">
               <Form.Control
@@ -175,7 +186,7 @@ export function UserModal({ show, user, onHide, onSave }: Props) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={tValidation('passwordMinLength')}
-                required={!user}
+                required={passwordRequired}
                 minLength={6}
               />
               <Button
@@ -188,6 +199,11 @@ export function UserModal({ show, user, onHide, onSave }: Props) {
             {!user && (
               <Form.Text className="text-muted">
                 {tValidation('passwordMinLength')}
+              </Form.Text>
+            )}
+            {oidcName && !user?.hasPassword && (
+              <Form.Text className="text-muted d-block">
+                {t('passwordOptional', { name: oidcName })}
               </Form.Text>
             )}
           </Form.Group>

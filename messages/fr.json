@@ -319,7 +319,12 @@
     "changePassword": "Changer le mot de passe",
     "usernameAlreadyTaken": "Ce nom d'utilisateur est déjà pris",
     "cannotDeleteLastUser": "Impossible de supprimer le dernier utilisateur",
-    "cannotDeleteSelf": "Vous ne pouvez pas vous supprimer vous-même"
+    "cannotDeleteSelf": "Vous ne pouvez pas vous supprimer vous-même",
+    "oidcConnected": "Lié",
+    "oidcNotConnected": "Pas encore lié",
+    "passwordOptional": "Sans mot de passe, la connexion n'est possible qu'avec {name}. Le nom d'utilisateur doit y être identique.",
+    "renameDisconnects": "Un nouveau nom d'utilisateur supprime le lien avec {name}. La prochaine connexion lie le compte du même nom.",
+    "cannotDeleteLastPasswordUser": "Impossible de supprimer le dernier utilisateur avec mot de passe"
   },
   "settings": {
     "title": "Paramètres",
@@ -432,7 +437,11 @@
     "password": "Mot de passe",
     "login": "Se connecter",
     "loggingIn": "Connexion...",
-    "error": "Nom d'utilisateur ou mot de passe invalide"
+    "error": "Nom d'utilisateur ou mot de passe invalide",
+    "oidcButton": "Se connecter avec {name}",
+    "or": "ou avec un mot de passe",
+    "noAccess": "Ce compte n'a pas accès à DonorFlow. Veuillez vous adresser à la personne qui gère DonorFlow.",
+    "oidcError": "La connexion n'a pas fonctionné. Veuillez réessayer ou vous connecter avec votre mot de passe."
   },
   "validation": {
     "required": "Requis",
