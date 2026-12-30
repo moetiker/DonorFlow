@@ -193,10 +193,14 @@ model MailJob {
 model User {
   id              String    @id @default(cuid())
   username        String    @unique
-  passwordHash    String
+  passwordHash    String?   // null: this user can only log in through the OpenID Connect provider
   name            String?
+  oidcIssuer      String?   // set together with oidcSubject at the first provider login
+  oidcSubject     String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+
+  @@unique([oidcIssuer, oidcSubject])
 }
 
 // Einstellungen (Key-Value Store)
