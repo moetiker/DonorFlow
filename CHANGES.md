@@ -20,6 +20,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- Updated the indirect dependency `minimatch` to 11.0.30, which fixes the
+  advisory GHSA-p9q2-3w37-w9wr.
+- Updated next-intl to 4.17.4, react-hook-form to 7.94.0 and @hookform/resolvers
+  to 7.0.24.
+
 ### Fixed
 
 - Deleting a user or changing a username ends the open sessions of this user.
