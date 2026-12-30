@@ -319,7 +319,12 @@
     "changePassword": "Change Password",
     "usernameAlreadyTaken": "Username is already taken",
     "cannotDeleteLastUser": "Cannot delete the last user",
-    "cannotDeleteSelf": "You cannot delete yourself"
+    "cannotDeleteSelf": "You cannot delete yourself",
+    "oidcConnected": "Connected",
+    "oidcNotConnected": "Not connected yet",
+    "passwordOptional": "Without a password, this user can only log in with {name}. The username must be the same there.",
+    "renameDisconnects": "A new username removes the connection to {name}. The next login connects the account with the same name.",
+    "cannotDeleteLastPasswordUser": "The last user with a password cannot be deleted"
   },
   "settings": {
     "title": "Settings",
@@ -432,7 +437,11 @@
     "password": "Password",
     "login": "Sign In",
     "loggingIn": "Signing in...",
-    "error": "Invalid username or password"
+    "error": "Invalid username or password",
+    "oidcButton": "Log in with {name}",
+    "or": "or with a password",
+    "noAccess": "This account has no access to DonorFlow. Please contact the person who manages DonorFlow.",
+    "oidcError": "The login did not work. Please try again or sign in with your password."
   },
   "validation": {
     "required": "Required",

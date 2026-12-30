@@ -319,7 +319,12 @@
     "changePassword": "Passwort ändern",
     "usernameAlreadyTaken": "Benutzername ist bereits vergeben",
     "cannotDeleteLastUser": "Der letzte Benutzer kann nicht gelöscht werden",
-    "cannotDeleteSelf": "Sie können sich nicht selbst löschen"
+    "cannotDeleteSelf": "Sie können sich nicht selbst löschen",
+    "oidcConnected": "Verbunden",
+    "oidcNotConnected": "Noch nicht verbunden",
+    "passwordOptional": "Ohne Passwort ist die Anmeldung nur mit {name} möglich. Dafür muss der Benutzername gleich lauten wie dort.",
+    "renameDisconnects": "Ein neuer Benutzername trennt die Verbindung mit {name}. Die nächste Anmeldung verbindet das gleichnamige Konto.",
+    "cannotDeleteLastPasswordUser": "Der letzte Benutzer mit Passwort kann nicht gelöscht werden"
   },
   "settings": {
     "title": "Einstellungen",
@@ -432,7 +437,11 @@
     "password": "Passwort",
     "login": "Anmelden",
     "loggingIn": "Anmelden...",
-    "error": "Ungültiger Benutzername oder Passwort"
+    "error": "Ungültiger Benutzername oder Passwort",
+    "oidcButton": "Anmelden mit {name}",
+    "or": "oder mit Passwort",
+    "noAccess": "Dieses Konto hat keinen Zugang zu DonorFlow. Bitte wenden Sie sich an die Person, die DonorFlow verwaltet.",
+    "oidcError": "Die Anmeldung hat nicht geklappt. Bitte versuchen Sie es noch einmal oder melden Sie sich mit dem Passwort an."
   },
   "validation": {
     "required": "Erforderlich",

@@ -211,7 +211,8 @@ export type DissolveGroupInput = z.infer<typeof dissolveGroupSchema>
 
 export const createUserSchema = z.object({
   username: z.string().min(1),
-  password: z.string().min(6),
+  // The route requires it unless the OpenID Connect login is configured
+  password: z.string().min(6).optional(),
   name: z.string().optional().nullable()
 })
 

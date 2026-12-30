@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { withApiRoute } from '@/lib/api-helpers'
-import { authOptions } from '@/lib/auth'
-import { getServerSession } from 'next-auth'
+import { getCurrentSession } from '@/lib/session'
+import { deletionBlocker, toPublicUser, updateUserAccount } from '@/lib/user-accounts'
 import bcrypt from 'bcryptjs'
 import { updateUserSchema, validateRequestI18n, getLocaleFromRequest, getMessages } from '@/lib/validation'
 
@@ -42,29 +42,14 @@ export const PUT = withApiRoute(async (
     }
   }
 
-  // Prepare update data
-  const updateData: any = {}
-  if (username) updateData.username = username
-  if (name !== undefined) updateData.name = name || null
-
-  // Only update password if provided
-  if (password) {
-    updateData.passwordHash = await bcrypt.hash(password, 10)
-  }
-
-  const user = await prisma.user.update({
-    where: { id: userId },
-    data: updateData,
-    select: {
-      id: true,
-      username: true,
-      name: true,
-      createdAt: true,
-      updatedAt: true
-    }
+  const user = await updateUserAccount(prisma, userId, {
+    username,
+    ...(name !== undefined && { name: name || null }),
+    // Only update password if provided
+    ...(password && { passwordHash: await bcrypt.hash(password, 10) })
   })
 
-  return NextResponse.json(user)
+  return NextResponse.json(toPublicUser(user))
 })
 
 export const DELETE = withApiRoute(async (
@@ -77,25 +62,12 @@ export const DELETE = withApiRoute(async (
   const locale = getLocaleFromRequest(request)
   const messages = await getMessages(locale)
 
-  // Prevent deleting the last user
-  const userCount = await prisma.user.count()
-  if (userCount <= 1) {
-    return NextResponse.json(
-      { error: messages.users?.cannotDeleteLastUser || 'Cannot delete the last user' },
-      { status: 400 }
-    )
-  }
-
-  // Don't allow user to delete themselves. Compare on the session's user id
-  // (set by the jwt callback) - `session.user.name` is the display name, which
-  // is not unique and can even be another user's username.
-  // Session is guaranteed to exist because of withApiRoute wrapper
-  const session = await getServerSession(authOptions)
-  if (session?.user?.id === userId) {
-    return NextResponse.json(
-      { error: messages.users?.cannotDeleteSelf || 'You cannot delete yourself' },
-      { status: 400 }
-    )
+  // Compare on the session's user id (set by the jwt callback) - the display
+  // name is not unique and can even be another user's username.
+  const session = await getCurrentSession()
+  const blocker = await deletionBlocker(prisma, userId, session?.user?.id)
+  if (blocker) {
+    return NextResponse.json({ error: messages.users?.[blocker] || blocker }, { status: 400 })
   }
 
   await prisma.user.delete({

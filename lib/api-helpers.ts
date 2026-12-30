@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from './auth'
+import { getCurrentSession } from './session'
 
 /**
  * Higher-order function that wraps API route handlers with authentication
@@ -10,7 +9,7 @@ export function withAuth<T extends any[]>(
   handler: (request: NextRequest, ...args: T) => Promise<NextResponse>
 ) {
   return async (request: NextRequest, ...args: T): Promise<NextResponse> => {
-    const session = await getServerSession(authOptions)
+    const session = await getCurrentSession()
 
     if (!session) {
       return NextResponse.json(

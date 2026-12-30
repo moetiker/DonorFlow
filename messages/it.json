@@ -319,7 +319,12 @@
     "changePassword": "Cambia password",
     "usernameAlreadyTaken": "Il nome utente è già in uso",
     "cannotDeleteLastUser": "Impossibile eliminare l'ultimo utente",
-    "cannotDeleteSelf": "Non puoi eliminare te stesso"
+    "cannotDeleteSelf": "Non puoi eliminare te stesso",
+    "oidcConnected": "Collegato",
+    "oidcNotConnected": "Non ancora collegato",
+    "passwordOptional": "Senza password è possibile accedere solo con {name}. Il nome utente deve essere lo stesso anche lì.",
+    "renameDisconnects": "Un nuovo nome utente rimuove il collegamento con {name}. Il prossimo accesso collega l'account con lo stesso nome.",
+    "cannotDeleteLastPasswordUser": "Impossibile eliminare l'ultimo utente con password"
   },
   "settings": {
     "title": "Impostazioni",
@@ -432,7 +437,11 @@
     "password": "Password",
     "login": "Accedi",
     "loggingIn": "Accesso...",
-    "error": "Nome utente o password non validi"
+    "error": "Nome utente o password non validi",
+    "oidcButton": "Accedi con {name}",
+    "or": "oppure con la password",
+    "noAccess": "Questo account non ha accesso a DonorFlow. Si prega di rivolgersi a chi gestisce DonorFlow.",
+    "oidcError": "L'accesso non è riuscito. Si prega di riprovare o di accedere con la password."
   },
   "validation": {
     "required": "Obbligatorio",

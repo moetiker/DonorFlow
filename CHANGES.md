@@ -13,6 +13,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### New
 
+- Login through an OpenID Connect provider such as Authelia, beside the password
+  login. Only people listed under "Users" get in. See the README for the
+  settings.
+- With this login configured, users can be created without a password.
+
 ### Changed
 
 - Updated the indirect dependency `minimatch` to 11.0.30, which fixes the
@@ -21,6 +26,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   to 7.0.24.
 
 ### Fixed
+
+- Deleting a user or changing a username ends the open sessions of this user.
+  Before, they stayed valid for up to 30 days after the last use.
 
 ## 1.0.3 - 2026-12-22
 
