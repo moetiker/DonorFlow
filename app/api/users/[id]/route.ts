@@ -65,7 +65,7 @@ export const DELETE = withApiRoute(async (
   // Compare on the session's user id (set by the jwt callback) - the display
   // name is not unique and can even be another user's username.
   const session = await getCurrentSession()
-  const blocker = await deletionBlocker(prisma, userId, session?.user.id)
+  const blocker = await deletionBlocker(prisma, userId, session?.user?.id)
   if (blocker) {
     return NextResponse.json({ error: messages.users?.[blocker] || blocker }, { status: 400 })
   }
