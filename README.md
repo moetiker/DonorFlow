@@ -69,6 +69,23 @@ cp deploy/deploy-config.example.sh deploy/deploy-config.production.sh
 
 It deploys the checked-out release tag (it refuses any other commit), builds Linux binaries in a container, uploads and backs up the previous release, preserves the database/`.env`/logs, syncs the schema, and restarts the service.
 
+## Login with OpenID Connect
+
+Optional. Besides the password login, users can log in through an OpenID Connect provider such as Authelia. Set these variables in `.env` and restart:
+
+| Variable | Value |
+| --- | --- |
+| `OIDC_ISSUER` | address of the provider, e.g. `https://auth.example.org` |
+| `OIDC_CLIENT_ID` | client id registered at the provider |
+| `OIDC_CLIENT_SECRET` | secret of this client |
+| `OIDC_NAME` | label of the login button, default `OpenID Connect` |
+
+Register DonorFlow at the provider with the callback address `<NEXTAUTH_URL>/api/auth/callback/oidc`, the authorization code flow, PKCE (`S256`), the scopes `openid profile` and client authentication `client_secret_basic`.
+
+Only people listed under "Users" get in; a provider account alone gives no access. At the first login the `preferred_username` of the provider must equal the DonorFlow username exactly. From then on the user is found by the provider's permanent id. Members must not be able to change their own username at the provider.
+
+Users who only log in through the provider need no password. The last user with a password cannot be deleted, so there is a way in while the provider is down.
+
 ## Database Model
 
 ```mermaid
