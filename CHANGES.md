@@ -15,6 +15,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- Updated the indirect development dependency `js-yaml` to 4.3.3, which fixes the
+  advisory GHSA-2xrw-5p2q-h55j.
+
 ### Fixed
 
 ## 1.3.0 - 2026-12-31
