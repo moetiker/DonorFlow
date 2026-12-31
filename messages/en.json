@@ -439,9 +439,9 @@
     "loggingIn": "Signing in...",
     "error": "Invalid username or password",
     "oidcButton": "Log in with {name}",
-    "or": "or with a password",
+    "emergencySubtitle": "Emergency login with a password",
     "noAccess": "This account has no access to DonorFlow. Please contact the person who manages DonorFlow.",
-    "oidcError": "The login did not work. Please try again or sign in with your password."
+    "oidcError": "The login did not work. Please try again."
   },
   "validation": {
     "required": "Required",

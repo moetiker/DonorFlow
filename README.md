@@ -71,7 +71,7 @@ It deploys the checked-out release tag (it refuses any other commit), builds Lin
 
 ## Login with OpenID Connect
 
-Optional. Besides the password login, users can log in through an OpenID Connect provider such as Authelia. Set these variables in `.env` and restart:
+Optional. Users log in through an OpenID Connect provider such as Authelia instead of with a password. Set these variables in `.env` and restart:
 
 | Variable | Value |
 | --- | --- |
@@ -88,7 +88,7 @@ Before you enable it, check that every username under "Users" belongs to the sam
 
 To end somebody's access, delete them under "Users"; blocking them at the provider does not end an open session. Changing a username ends the sessions of this user and removes the connection. If the provider gives somebody a new id, or `OIDC_ISSUER` changes, change the username and change it back.
 
-Users who only log in through the provider need no password. The last user with a password cannot be deleted, so there is a way in while the provider is down.
+The login page then offers only the provider. While the provider is down, users with a password log in at `<NEXTAUTH_URL>/login/emergency`; no page links there. The address is not a secret and gives no protection, so give a password only to the people who need it, and a strong one. Other users need no password. The last user with a password cannot be deleted.
 
 ## Database Model
 

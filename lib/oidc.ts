@@ -12,7 +12,8 @@ export type OidcConfig = {
 
 /**
  * Reads the OpenID Connect settings from the environment. Returns null when the
- * login is not configured, or only partly: the password login must keep working.
+ * login is not configured, or only partly; the login page then offers the password
+ * login.
  */
 export function getOidcConfig(
   env: Record<string, string | undefined> = process.env

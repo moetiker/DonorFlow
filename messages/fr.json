@@ -439,9 +439,9 @@
     "loggingIn": "Connexion...",
     "error": "Nom d'utilisateur ou mot de passe invalide",
     "oidcButton": "Se connecter avec {name}",
-    "or": "ou avec un mot de passe",
+    "emergencySubtitle": "Connexion d'urgence avec mot de passe",
     "noAccess": "Ce compte n'a pas accès à DonorFlow. Veuillez vous adresser à la personne qui gère DonorFlow.",
-    "oidcError": "La connexion n'a pas fonctionné. Veuillez réessayer ou vous connecter avec votre mot de passe."
+    "oidcError": "La connexion n'a pas fonctionné. Veuillez réessayer."
   },
   "validation": {
     "required": "Requis",
