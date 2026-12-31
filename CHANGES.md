@@ -13,12 +13,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### New
 
-- With the login through an OpenID Connect provider configured, the password of a
-  user can be removed under "Users". The last password cannot be removed.
-
 ### Changed
 
 ### Fixed
+
+## 1.3.0 - 2026-12-31
+
+### New
+
+- With the login through an OpenID Connect provider configured, the password of a
+  user can be removed under "Users". The last password cannot be removed.
 
 ## 1.2.0 - 2026-12-31
 
