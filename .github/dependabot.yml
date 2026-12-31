@@ -29,3 +29,10 @@ updates:
     labels:
       - dependencies
       - no-changelog
+    # Prisma 8 supports SQLite only as early access. Remove this when
+    # @prisma/orm-sqlite is stable. Updates within Prisma 7 still arrive.
+    ignore:
+      - dependency-name: prisma
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/*"
+        update-types: ["version-update:semver-major"]
