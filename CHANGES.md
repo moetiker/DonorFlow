@@ -15,12 +15,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+### Fixed
+
+## 1.2.0 - 2026-12-31
+
+### Changed
+
 - With the login through an OpenID Connect provider configured, the login page
   no longer offers the password login. It moved to `/login/emergency`, for the
   time the provider is down. Installations without a provider keep the password
   login on the login page.
-
-### Fixed
 
 ## 1.1.0 - 2026-12-30
 
