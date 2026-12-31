@@ -324,7 +324,12 @@
     "oidcNotConnected": "Noch nicht verbunden",
     "passwordOptional": "Ohne Passwort ist die Anmeldung nur mit {name} möglich. Dafür muss der Benutzername gleich lauten wie dort.",
     "renameDisconnects": "Ein neuer Benutzername trennt die Verbindung mit {name}. Die nächste Anmeldung verbindet das gleichnamige Konto.",
-    "cannotDeleteLastPasswordUser": "Der letzte Benutzer mit Passwort kann nicht gelöscht werden"
+    "cannotDeleteLastPasswordUser": "Der letzte Benutzer mit Passwort kann nicht gelöscht werden",
+    "removePassword": "Passwort entfernen",
+    "removePasswordConfirm": "Möchten Sie das Passwort von \"{username}\" wirklich entfernen? Danach ist die Anmeldung nur noch mit {name} möglich. Dafür muss der Benutzername gleich lauten wie dort.",
+    "cannotRemoveLastPassword": "Das letzte Passwort kann nicht entfernt werden. Es wird für den Notfall-Login gebraucht.",
+    "cannotRemovePasswordWithoutOidc": "Ohne OpenID Connect kann das Passwort nicht entfernt werden",
+    "removePasswordFailed": "Das Passwort konnte nicht entfernt werden"
   },
   "settings": {
     "title": "Einstellungen",

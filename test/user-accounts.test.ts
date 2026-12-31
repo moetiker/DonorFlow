@@ -4,6 +4,7 @@ import { hash } from 'bcryptjs'
 import { useTestDb, resetDb } from './helpers/test-db'
 import {
   deletionBlocker,
+  removePassword,
   sessionIfUserExists,
   toPublicUser,
   updateUserAccount,
@@ -89,6 +90,32 @@ test('a user with a password can be deleted while another one has a password', a
   const first = await prisma.user.create({ data: { username: 'demo', passwordHash: 'h' } })
   const second = await prisma.user.create({ data: { username: 'second', passwordHash: 'h' } })
   assert.equal(await deletionBlocker(prisma, first.id, second.id), null)
+})
+
+test('a removed password no longer logs in, the connection stays', async () => {
+  await prisma.user.create({ data: { username: 'second', passwordHash: 'h' } })
+  const { id } = await prisma.user.create({
+    data: { username: 'demo', passwordHash: await hash('secret1', 4), ...connection }
+  })
+  assert.equal(await removePassword(prisma, id, true), null)
+  assert.equal(await verifyPassword(prisma, 'demo', 'secret1'), null)
+  const saved = await prisma.user.findUniqueOrThrow({ where: { id } })
+  assert.equal(saved.passwordHash, null)
+  assert.equal(saved.oidcSubject, 's1')
+})
+
+test('the last password cannot be removed', async () => {
+  const { id } = await prisma.user.create({ data: { username: 'demo', passwordHash: 'h', ...connection } })
+  await prisma.user.create({ data: { username: 'second' } })
+  assert.equal(await removePassword(prisma, id, true), 'cannotRemoveLastPassword')
+  assert.equal((await prisma.user.findUniqueOrThrow({ where: { id } })).passwordHash, 'h')
+})
+
+test('without a provider no password can be removed', async () => {
+  const { id } = await prisma.user.create({ data: { username: 'demo', passwordHash: 'h' } })
+  await prisma.user.create({ data: { username: 'second', passwordHash: 'h' } })
+  assert.equal(await removePassword(prisma, id, false), 'cannotRemovePasswordWithoutOidc')
+  assert.equal((await prisma.user.findUniqueOrThrow({ where: { id } })).passwordHash, 'h')
 })
 
 test('a session ends with its user', async () => {

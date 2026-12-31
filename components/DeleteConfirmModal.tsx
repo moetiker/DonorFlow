@@ -34,9 +34,11 @@ type Props = {
   onConfirm: () => void
   onCancel: () => void
   deleting?: boolean
+  /** Text of the confirm button, default "Delete" */
+  confirmLabel?: string
 }
 
-export function DeleteConfirmModal({ show, title, message, detail, error, onConfirm, onCancel, deleting = false }: Props) {
+export function DeleteConfirmModal({ show, title, message, detail, error, onConfirm, onCancel, deleting = false, confirmLabel }: Props) {
   const tCommon = useTranslations('common')
 
   return (
@@ -54,7 +56,7 @@ export function DeleteConfirmModal({ show, title, message, detail, error, onConf
           {tCommon('cancel')}
         </Button>
         <Button variant="danger" onClick={onConfirm} disabled={deleting}>
-          {deleting ? tCommon('deleting') : tCommon('delete')}
+          {confirmLabel ?? (deleting ? tCommon('deleting') : tCommon('delete'))}
         </Button>
       </Modal.Footer>
     </Modal>

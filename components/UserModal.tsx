@@ -36,6 +36,7 @@ export function UserModal({ show, user, oidcName, onHide, onSave }: Props) {
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+  const [showRemovePasswordConfirm, setShowRemovePasswordConfirm] = useState(false)
 
   // Reset the form while rendering instead of in an effect, so the fields for
   // a newly opened (or switched) user are correct on the very first render.
@@ -48,6 +49,7 @@ export function UserModal({ show, user, oidcName, onHide, onSave }: Props) {
       setPassword('')
       setError(null)
       setShowDeleteConfirm(false)
+      setShowRemovePasswordConfirm(false)
       setShowPassword(false)
     }
   }
@@ -144,6 +146,32 @@ export function UserModal({ show, user, oidcName, onHide, onSave }: Props) {
     }
   }
 
+  const handleRemovePassword = async () => {
+    if (!user) return
+
+    setSubmitting(true)
+    setError(null)
+
+    try {
+      const response = await fetch(`/api/users/${user.id}/password`, { method: 'DELETE' })
+      const data = await response.json()
+
+      if (!response.ok) {
+        setError(data.error || t('removePasswordFailed'))
+        return
+      }
+
+      onSave()
+      onHide()
+    } catch (err) {
+      console.error('Error removing password:', err)
+      setError(t('removePasswordFailed'))
+    } finally {
+      setShowRemovePasswordConfirm(false)
+      setSubmitting(false)
+    }
+  }
+
   return (
     <Modal show={show} onHide={onHide} size="lg">
       <Modal.Header closeButton>
@@ -200,6 +228,17 @@ export function UserModal({ show, user, oidcName, onHide, onSave }: Props) {
               <Form.Text className="text-muted">
                 {tValidation('passwordMinLength')}
               </Form.Text>
+            )}
+            {oidcName && user?.hasPassword && (
+              <Button
+                variant="outline-danger"
+                size="sm"
+                className="mt-2"
+                onClick={() => setShowRemovePasswordConfirm(true)}
+                disabled={submitting}
+              >
+                {t('removePassword')}
+              </Button>
             )}
             {oidcName && !user?.hasPassword && (
               <Form.Text className="text-muted d-block">
@@ -260,6 +299,16 @@ export function UserModal({ show, user, oidcName, onHide, onSave }: Props) {
         message={t('deleteUserConfirm', { name: user?.username || '' })}
         onConfirm={handleDelete}
         onCancel={() => setShowDeleteConfirm(false)}
+        deleting={submitting}
+      />
+
+      <DeleteConfirmModal
+        show={showRemovePasswordConfirm}
+        title={t('removePassword')}
+        message={t('removePasswordConfirm', { username: user?.username || '', name: oidcName || '' })}
+        confirmLabel={t('removePassword')}
+        onConfirm={handleRemovePassword}
+        onCancel={() => setShowRemovePasswordConfirm(false)}
         deleting={submitting}
       />
     </Modal>

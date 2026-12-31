@@ -324,7 +324,12 @@
     "oidcNotConnected": "Pas encore lié",
     "passwordOptional": "Sans mot de passe, la connexion n'est possible qu'avec {name}. Le nom d'utilisateur doit y être identique.",
     "renameDisconnects": "Un nouveau nom d'utilisateur supprime le lien avec {name}. La prochaine connexion lie le compte du même nom.",
-    "cannotDeleteLastPasswordUser": "Impossible de supprimer le dernier utilisateur avec mot de passe"
+    "cannotDeleteLastPasswordUser": "Impossible de supprimer le dernier utilisateur avec mot de passe",
+    "removePassword": "Supprimer le mot de passe",
+    "removePasswordConfirm": "Voulez-vous vraiment supprimer le mot de passe de « {username} » ? La connexion ne sera ensuite possible qu'avec {name}. Le nom d'utilisateur doit y être identique.",
+    "cannotRemoveLastPassword": "Impossible de supprimer le dernier mot de passe. Il est nécessaire pour la connexion d'urgence.",
+    "cannotRemovePasswordWithoutOidc": "Impossible de supprimer le mot de passe sans OpenID Connect",
+    "removePasswordFailed": "Le mot de passe n'a pas pu être supprimé"
   },
   "settings": {
     "title": "Paramètres",

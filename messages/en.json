@@ -324,7 +324,12 @@
     "oidcNotConnected": "Not connected yet",
     "passwordOptional": "Without a password, this user can only log in with {name}. The username must be the same there.",
     "renameDisconnects": "A new username removes the connection to {name}. The next login connects the account with the same name.",
-    "cannotDeleteLastPasswordUser": "The last user with a password cannot be deleted"
+    "cannotDeleteLastPasswordUser": "The last user with a password cannot be deleted",
+    "removePassword": "Remove password",
+    "removePasswordConfirm": "Do you really want to remove the password of \"{username}\"? After that, this user can only log in with {name}. The username must be the same there.",
+    "cannotRemoveLastPassword": "The last password cannot be removed. It is needed for the emergency login.",
+    "cannotRemovePasswordWithoutOidc": "The password cannot be removed without OpenID Connect",
+    "removePasswordFailed": "The password could not be removed"
   },
   "settings": {
     "title": "Settings",
