@@ -439,9 +439,9 @@
     "loggingIn": "Anmelden...",
     "error": "Ungültiger Benutzername oder Passwort",
     "oidcButton": "Anmelden mit {name}",
-    "or": "oder mit Passwort",
+    "emergencySubtitle": "Notfall-Login mit Passwort",
     "noAccess": "Dieses Konto hat keinen Zugang zu DonorFlow. Bitte wenden Sie sich an die Person, die DonorFlow verwaltet.",
-    "oidcError": "Die Anmeldung hat nicht geklappt. Bitte versuchen Sie es noch einmal oder melden Sie sich mit dem Passwort an."
+    "oidcError": "Die Anmeldung hat nicht geklappt. Bitte versuchen Sie es noch einmal."
   },
   "validation": {
     "required": "Erforderlich",

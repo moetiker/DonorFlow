@@ -9,13 +9,15 @@ import { useTranslations } from 'next-intl'
 import packageJson from '@/package.json'
 
 type Props = {
-  /** Label of the OpenID Connect login, null when it is not configured */
+  /** Label of the OpenID Connect login; null shows the password form instead */
   oidcName: string | null
   /** Error code NextAuth put into the address after a failed provider login */
   errorCode: string | null
+  /** Marks the password form as the emergency login */
+  emergency?: boolean
 }
 
-export function LoginForm({ oidcName, errorCode }: Props) {
+export function LoginForm({ oidcName, errorCode, emergency = false }: Props) {
   const router = useRouter()
   const { organizationName } = useOrganization()
   const t = useTranslations('login')
@@ -106,58 +108,55 @@ export function LoginForm({ oidcName, errorCode }: Props) {
             DonorFlow
           </h1>
           <h5 className="text-center text-muted mb-2">{organizationName}</h5>
-          <p className="text-center text-muted small mb-4">{t('subtitle')}</p>
+          <p className="text-center text-muted small mb-4">{t(emergency ? 'emergencySubtitle' : 'subtitle')}</p>
 
           {error && <Alert variant="danger">{error}</Alert>}
 
-          {oidcName && (
-            <>
+          {oidcName ? (
+            <Button
+              variant="primary"
+              className="w-100"
+              disabled={loading}
+              style={{ padding: '12px', fontSize: '1.05rem' }}
+              onClick={handleOidcLogin}
+            >
+              {t('oidcButton', { name: oidcName })}
+            </Button>
+          ) : (
+            <Form onSubmit={handleSubmit}>
+              <Form.Group className="mb-3" controlId="username">
+                <Form.Label>{t('username')}</Form.Label>
+                <Form.Control
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                  disabled={loading}
+                />
+              </Form.Group>
+
+              <Form.Group className="mb-3" controlId="password">
+                <Form.Label>{t('password')}</Form.Label>
+                <Form.Control
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  disabled={loading}
+                />
+              </Form.Group>
+
               <Button
+                type="submit"
                 variant="primary"
                 className="w-100"
                 disabled={loading}
                 style={{ padding: '12px', fontSize: '1.05rem' }}
-                onClick={handleOidcLogin}
               >
-                {t('oidcButton', { name: oidcName })}
+                {loading ? t('loggingIn') : t('login')}
               </Button>
-              <p className="text-center text-muted small my-3">{t('or')}</p>
-            </>
+            </Form>
           )}
-
-          <Form onSubmit={handleSubmit}>
-            <Form.Group className="mb-3" controlId="username">
-              <Form.Label>{t('username')}</Form.Label>
-              <Form.Control
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-                disabled={loading}
-              />
-            </Form.Group>
-
-            <Form.Group className="mb-3" controlId="password">
-              <Form.Label>{t('password')}</Form.Label>
-              <Form.Control
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                disabled={loading}
-              />
-            </Form.Group>
-
-            <Button
-              type="submit"
-              variant={oidcName ? 'outline-primary' : 'primary'}
-              className="w-100"
-              disabled={loading}
-              style={{ padding: '12px', fontSize: '1.05rem' }}
-            >
-              {loading ? t('loggingIn') : t('login')}
-            </Button>
-          </Form>
 
           <div className="text-center mt-4">
             <small style={{ color: '#6c757d' }}>Version {packageJson.version}</small>
