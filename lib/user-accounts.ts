@@ -64,6 +64,26 @@ export async function deletionBlocker(db: Db, id: string, currentUserId: string 
 }
 
 /**
+ * Removes the password of a user, who can then only log in through the OpenID
+ * Connect provider. Returns the key of the message in `users` that says why
+ * this is not possible, or null when it is done.
+ */
+export async function removePassword(db: Db, id: string, oidcConfigured: boolean) {
+  if (!oidcConfigured) return 'cannotRemovePasswordWithoutOidc'
+
+  return db.$transaction(async tx => {
+    // Without a password user nobody could log in while the provider is down
+    const othersWithPassword = await tx.user.count({
+      where: { id: { not: id }, passwordHash: { not: null } }
+    })
+    if (othersWithPassword === 0) return 'cannotRemoveLastPassword'
+
+    await tx.user.update({ where: { id }, data: { passwordHash: null } })
+    return null
+  })
+}
+
+/**
  * Sessions live in a signed cookie, so deleting or renaming a user does not end
  * them. Returns null for the session of somebody who is no longer listed. The
  * session keeps the username as `email`; a different one now may mean that the
